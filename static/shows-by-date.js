@@ -10,8 +10,9 @@
         return d && d < today;
     });
     if (!expired.length) return;
-    // upcoming is ascending, past is newest first: inserting in order at the top of past reversed
-    expired.reverse().forEach(function (li) {
+    // upcoming is ascending, past is newest first: inserting each one at the top of past
+    // in ascending order leaves the newest on top
+    expired.forEach(function (li) {
         if (past) past.insertBefore(li, past.firstChild); else upcoming.removeChild(li);
     });
     if (!upcoming.children.length) {
